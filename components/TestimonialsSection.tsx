@@ -62,6 +62,20 @@ export default function TestimonialsSection() {
 
   const currentTestimonial = testimonials[currentIndex]
 
+  // Add safety check for currentTestimonial
+  if (!currentTestimonial) {
+    return (
+      <section id="testimonials" className="section-padding bg-white">
+        <div className="container-max">
+          <div className="text-center">
+            <h2 className="text-4xl font-bold text-secondary-900 mb-4">Client Testimonials</h2>
+            <p className="text-secondary-600">No testimonial selected.</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="testimonials" className="section-padding bg-white">
       <div className="container-max">
